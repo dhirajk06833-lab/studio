@@ -1,3 +1,15 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    { "id": "user1", "description": "User 1 profile", "imageUrl": "https://picsum.photos/seed/user1/400/400", "imageHint": "woman smiling" },
+    { "id": "user2", "description": "User 2 profile", "imageUrl": "https://picsum.photos/seed/user2/400/400", "imageHint": "man portrait" },
+    { "id": "user3", "description": "User 3 profile", "imageUrl": "https://picsum.photos/seed/user3/400/400", "imageHint": "person nature" },
+    { "id": "user4", "description": "User 4 profile", "imageUrl": "https://picsum.photos/seed/user4/400/400", "imageHint": "woman city" },
+    { "id": "user5", "description": "User 5 profile", "imageUrl": "https://picsum.photos/seed/user5/400/400", "imageHint": "man coffee" },
+    { "id": "user6", "description": "User 6 profile", "imageUrl": "https://picsum.photos/seed/user6/400/400", "imageHint": "person glasses" },
+    { "id": "user7", "description": "User 7 profile", "imageUrl": "https://picsum.photos/seed/user7/400/400", "imageHint": "woman laughing" },
+    { "id": "user8", "description": "User 8 profile", "imageUrl": "https://picsum.photos/seed/user8/400/400", "imageHint": "man looking" },
+    { "id": "user9", "description": "User 9 profile", "imageUrl": "https://picsum.photos/seed/user9/400/400", "imageHint": "person reading" },
+    { "id": "user10", "description": "User 10 profile", "imageUrl": "https://picsum.photos/seed/user10/400/400", "imageHint": "woman outdoors" },
+    { "id": "currentUser", "description": "Current user profile", "imageUrl": "https://picsum.photos/seed/currentUser/400/400", "imageHint": "person selfie" }
+  ]
 }
