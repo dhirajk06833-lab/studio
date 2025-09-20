@@ -1,7 +1,7 @@
 'use client';
 import { useParams } from 'next/navigation';
-import { useEffect, useState, useRef } from 'react';
-import { getChatById, type Chat, getUserById, getCurrentUser } from '@/lib/data';
+import { useEffect, useState, useRef, FormEvent } from 'react';
+import { getChatById, type Chat, getUserById, getCurrentUser, type Message } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,8 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 export default function ChatPage() {
     const params = useParams();
     const [chat, setChat] = useState<Chat | null>(null);
+    const [messages, setMessages] = useState<Message[]>([]);
+    const [newMessage, setNewMessage] = useState('');
     const currentUser = getCurrentUser();
     const viewportRef = useRef<HTMLDivElement>(null);
 
@@ -20,14 +22,32 @@ export default function ChatPage() {
         const chatId = params.id as string;
         const foundChat = getChatById(chatId);
         setChat(foundChat || null);
+        if (foundChat) {
+            setMessages(foundChat.messages);
+        }
     }, [params.id]);
     
     useEffect(() => {
         if (viewportRef.current) {
             viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
         }
-    }, [chat?.messages]);
+    }, [messages]);
     
+    const handleSendMessage = (e: FormEvent) => {
+        e.preventDefault();
+        if (!newMessage.trim() || !currentUser) return;
+
+        const message: Message = {
+            id: `msg${Date.now()}`,
+            senderId: currentUser.id,
+            text: newMessage.trim(),
+            timestamp: new Date(),
+        };
+
+        setMessages(prevMessages => [...prevMessages, message]);
+        setNewMessage('');
+    }
+
     if (!chat || !currentUser) {
         return (
             <div className="flex items-center justify-center h-full">
@@ -59,7 +79,7 @@ export default function ChatPage() {
             </header>
             <ScrollArea className="flex-1" viewportRef={viewportRef}>
                 <div className="space-y-4 p-4">
-                    {chat.messages.map(message => {
+                    {messages.map(message => {
                         const isCurrentUser = message.senderId === currentUser.id;
                         return (
                             <div key={message.id} className={cn("flex items-end gap-2", isCurrentUser ? "justify-end" : "justify-start")}>
@@ -75,8 +95,13 @@ export default function ChatPage() {
                 </div>
             </ScrollArea>
             <footer className="border-t p-4 flex-shrink-0">
-                <form className="flex items-center gap-2">
-                    <Input placeholder="Type a message..." className="flex-1" />
+                <form className="flex items-center gap-2" onSubmit={handleSendMessage}>
+                    <Input 
+                        placeholder="Type a message..." 
+                        className="flex-1" 
+                        value={newMessage}
+                        onChange={(e) => setNewMessage(e.target.value)}
+                    />
                     <Button type="submit" size="icon">
                         <Send className="h-4 w-4" />
                         <span className="sr-only">Send</span>
